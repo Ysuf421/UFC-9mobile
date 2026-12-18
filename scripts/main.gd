@@ -11,7 +11,20 @@ var status_label: Label
 var arena_root: Node3D
 var menu_layer: CanvasLayer
 var touch_ui: CanvasLayer
+var menu_root: Control
+var selection_root: Control
+var intro_label: Label
+var player_roster_index := 0
+var opponent_roster_index := 1
 var fight_started := false
+var intro_active := false
+var intro_clock := 0.0
+const ROSTER := [
+	{"name": "ALEX VOLKOV", "style": "WELL-ROUNDED", "striking": 84, "wrestling": 79, "stamina": 86},
+	{"name": "MARCUS REED", "style": "POWER STRIKER", "striking": 91, "wrestling": 68, "stamina": 78},
+	{"name": "DIEGO SANTOS", "style": "SUBMISSION", "striking": 75, "wrestling": 90, "stamina": 83},
+	{"name": "KAI MORI", "style": "SPEED FIGHTER", "striking": 82, "wrestling": 77, "stamina": 92}
+]
 
 func _ready() -> void:
 	_build_camera()
@@ -329,7 +342,7 @@ func _build_main_menu() -> void:
 
 	var fight_button := _menu_button("START FIGHT", Vector2(32, 380), Vector2(436, 54), Color(0.72, 0.08, 0.13))
 	card.add_child(fight_button)
-	fight_button.pressed.connect(_start_fight)
+	fight_button.pressed.connect(_show_fighter_select)
 
 	var training_button := _menu_button("TRAINING  •  COMING SOON", Vector2(32, 440), Vector2(436, 34), Color(0.12, 0.15, 0.2))
 	card.add_child(training_button)
