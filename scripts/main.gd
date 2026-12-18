@@ -1,6 +1,7 @@
 extends Node3D
 
 const FighterScript = preload("res://scripts/fighter.gd")
+const TouchUIScript = preload("res://scripts/touch_ui.gd")
 
 var player: CharacterBody3D
 var opponent: CharacterBody3D
@@ -16,6 +17,9 @@ func _ready() -> void:
 	player.opponent = opponent
 	opponent.opponent = player
 	_build_hud()
+	var touch_ui := TouchUIScript.new()
+	touch_ui.fighter = player
+	add_child(touch_ui)
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(player) and is_instance_valid(opponent):
@@ -37,18 +41,16 @@ func _build_arena() -> void:
 	floor.position.y = -0.15
 	floor.material_override = _mat(Color(0.12, 0.13, 0.16))
 	add_child(floor)
-
-	var ring := MeshInstance3D.new()
 	var ring_mesh := CylinderMesh.new()
 	ring_mesh.top_radius = 6.05
 	ring_mesh.bottom_radius = 6.05
 	ring_mesh.height = 0.18
 	ring_mesh.radial_segments = 8
+	var ring := MeshInstance3D.new()
 	ring.mesh = ring_mesh
 	ring.position.y = -0.27
 	ring.material_override = _mat(Color(0.035, 0.04, 0.055))
 	add_child(ring)
-
 	for i in range(8):
 		var angle := TAU * float(i) / 8.0
 		var post := MeshInstance3D.new()
@@ -60,7 +62,6 @@ func _build_arena() -> void:
 		post.position = Vector3(cos(angle) * 5.9, 1.0, sin(angle) * 5.9)
 		post.material_override = _mat(Color(0.8, 0.8, 0.84))
 		add_child(post)
-
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-55, -25, 0)
 	light.light_energy = 1.4
@@ -85,7 +86,7 @@ func _spawn_fighter(label: String, pos: Vector3, tint: Color, is_player: bool) -
 	fighter.set_script(FighterScript)
 	fighter.fighter_name = label
 	fighter.is_player = is_player
-	fighter.global_position = pos
+	fighter.position = pos
 	add_child(fighter)
 	fighter.call("setup_visual", tint)
 	return fighter
@@ -98,9 +99,8 @@ func _build_hud() -> void:
 	status_label.add_theme_font_size_override("font_size", 22)
 	status_label.add_theme_color_override("font_color", Color.WHITE)
 	hud.add_child(status_label)
-
 	var hint := Label.new()
-	hint.text = "WASD — движение   J — джеб   K — кросс   L — блок"
+	hint.text = "ДЖЕБ  |  КРОСС  |  ХУК  |  ЛОУ-КИК  |  БЛОК"
 	hint.position = Vector2(24, 52)
 	hint.add_theme_font_size_override("font_size", 16)
 	hint.add_theme_color_override("font_color", Color(0.85, 0.88, 0.95))
