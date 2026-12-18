@@ -327,11 +327,11 @@ func _build_main_menu() -> void:
 	info.add_theme_color_override("font_color", Color(0.82, 0.85, 0.91))
 	card.add_child(info)
 
-	var fight_button := _menu_button("START FIGHT", Vector2(32, 390), Vector2(436, 58), Color(0.72, 0.08, 0.13))
+	var fight_button := _menu_button("START FIGHT", Vector2(32, 380), Vector2(436, 54), Color(0.72, 0.08, 0.13))
 	card.add_child(fight_button)
 	fight_button.pressed.connect(_start_fight)
 
-	var training_button := _menu_button("TRAINING  •  COMING SOON", Vector2(32, 420), Vector2(436, 42), Color(0.12, 0.15, 0.2))
+	var training_button := _menu_button("TRAINING  •  COMING SOON", Vector2(32, 440), Vector2(436, 34), Color(0.12, 0.15, 0.2))
 	card.add_child(training_button)
 	training_button.disabled = true
 
