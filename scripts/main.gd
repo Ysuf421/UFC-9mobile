@@ -13,6 +13,8 @@ func _ready() -> void:
 	_build_camera()
 	player = _spawn_fighter("PLAYER", Vector3(-1.5, 0.0, 0.0), Color(0.12, 0.42, 0.95), true)
 	opponent = _spawn_fighter("CPU", Vector3(1.5, 0.0, 0.0), Color(0.85, 0.16, 0.18), false)
+	player.opponent = opponent
+	opponent.opponent = player
 	_build_hud()
 
 func _process(_delta: float) -> void:
