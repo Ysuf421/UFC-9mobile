@@ -140,6 +140,10 @@ func take_damage(amount: float, attack_type: String = "") -> void:
 
 func _update_visuals() -> void:
 	if not is_instance_valid(visual_root): return
+	left_arm.rotation = Vector3.ZERO
+	right_arm.rotation = Vector3.ZERO
+	left_leg.rotation = Vector3.ZERO
+	right_leg.rotation = Vector3.ZERO
 	if is_instance_valid(opponent):
 		var look := opponent.global_position - global_position
 		look.y = 0.0
